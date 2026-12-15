@@ -1,0 +1,25 @@
+# Never commit Stellantis firmware or any stock file extracted from the NAC.
+*.so
+*.so.*
+*.patched
+*.orig
+*.fsn
+*.fsn[0-9]*
+*.nbx
+*.fli
+*.tar
+*.tar.gz
+*.bin
+# Stock QML / UI assets pulled from a unit (the tools read these live, never ship them)
+*.qml
+*.png
+*.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local scratch
+/tmp/
+*.log
