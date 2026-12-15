@@ -116,7 +116,7 @@ The bootloader and kernel are **never** touched.
 
 ## Credits
 
-Standing entirely on the shoulders of others — see [CREDITS.md](CREDITS.md):
+Standing entirely on the shoulders of others — see [../CREDITS.md](../CREDITS.md):
 
 - **[ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac)** — the root
   exploit that makes any of this possible.
@@ -128,4 +128,4 @@ Standing entirely on the shoulders of others — see [CREDITS.md](CREDITS.md):
 
 ## License
 
-GNU General Public License v2.0 — see [LICENSE](LICENSE).
+GNU General Public License v2.0 — see [../LICENSE](../LICENSE).

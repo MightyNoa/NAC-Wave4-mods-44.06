@@ -23,3 +23,8 @@ __pycache__/
 # Local scratch
 /tmp/
 *.log
+
+# PyInstaller build output
+/build/
+/dist/
+*.spec

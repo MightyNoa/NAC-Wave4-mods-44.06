@@ -1,0 +1,81 @@
+name: Build apps
+
+# Builds the macOS .dmg and the Windows .exe automatically.
+#  - Run it by hand any time: Actions tab -> "Build apps" -> Run workflow
+#    (the .dmg/.exe appear under that run as downloadable "Artifacts").
+#  - Push a version tag (e.g. git tag v1.0 && git push --tags) and it also
+#    attaches both files to a GitHub Release, so people get real download links.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pyinstaller
+      - name: Build .app
+        run: |
+          python -m PyInstaller --noconfirm --clean --windowed --name "NAC Wave 4 Mods" \
+            --osx-bundle-identifier nl.mightylabs.nacmods \
+            --add-data "carplay/patch.py:carplay" \
+            --add-data "androidauto/patch.py:androidauto" \
+            --add-data "sidebar/sidebar-patch.py:sidebar" \
+            --add-data "autostart/01-autostart.py:autostart" \
+            --add-data "speedtouch/speedtouch-patch.py:speedtouch" \
+            --add-data "debloat/debloat-patch.py:debloat" \
+            nac-mods-app.py
+      - name: Make .dmg
+        run: |
+          hdiutil create -volname "NAC Wave 4 Mods" \
+            -srcfolder "dist/NAC Wave 4 Mods.app" -ov -format UDZO \
+            "NAC-Wave4-Mods-macOS.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: NAC-Wave4-Mods-macOS.dmg
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pyinstaller
+      - name: Build .exe
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed --onefile --name "NAC-Wave4-Mods"
+          --add-data "carplay/patch.py;carplay"
+          --add-data "androidauto/patch.py;androidauto"
+          --add-data "sidebar/sidebar-patch.py;sidebar"
+          --add-data "autostart/01-autostart.py;autostart"
+          --add-data "speedtouch/speedtouch-patch.py;speedtouch"
+          --add-data "debloat/debloat-patch.py;debloat"
+          nac-mods-app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: dist/NAC-Wave4-Mods.exe
+
+  release:
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/macos-dmg/NAC-Wave4-Mods-macOS.dmg
+            artifacts/windows-exe/NAC-Wave4-Mods.exe

@@ -27,6 +27,30 @@ infotainment unit.
   originals first, and verifies every step by SHA-256.
 - A one-command **`--restore`** is included in every tool.
 
+## Easiest: the app
+
+Don't like the command line? There's a small desktop **app** that does everything
+below with buttons: it tests the connection to your NAC, sets up a one-time SSH
+key (so you never retype the root password), and gives every mod a **Check /
+Install / Restore** button with a live log.
+
+**Download the ready-made app** from the [Releases](../../releases) page:
+
+- **macOS:** `NAC-Wave4-Mods-macOS.dmg` — open it and drag the app to
+  Applications. First launch: right-click the app → **Open** → **Open** (it is
+  not code-signed).
+- **Windows:** `NAC-Wave4-Mods.exe` — just run it. SmartScreen may warn the first
+  time: **More info → Run anyway** (it is not code-signed).
+
+These bundle everything — **no Python needed**. (They only use your system's
+built-in `ssh`, which Windows 10/11 and macOS already have.)
+
+**Prefer to run from source?** With Python 3 installed, double-click
+`Start on Windows.bat` / `Start on macOS.command`, or run `python3
+nac-mods-app.py`. Tkinter ships with Python; no packages to install.
+
+Full step-by-step, including getting root on the NAC, is in **[USAGE.md](USAGE.md)**.
+
 ## What you need
 
 1. **Root + SSH on the NAC**, via
